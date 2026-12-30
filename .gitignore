@@ -3,4 +3,4 @@ android-app/build/
 *.keystore
 *.jks
 .DS_Store
-BeamDrop.apk
+*.idsig

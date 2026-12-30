@@ -4,7 +4,7 @@ Share unlimited-size videos, photos, folders, APKs, ZIPs, and text notes between
 
 ## Android APK (Install on Phone)
 
-Download **`BeamDrop.apk`** from the [Releases](https://github.com/1funkybro777-hash/BeamDrop/releases/latest) page and install it on your Android 7.0+ phone:
+Download **`BeamDrop.apk`** directly ([Download APK](https://github.com/1funkybro777-hash/BeamDrop/raw/main/BeamDrop.apk)) and install it on your Android 7.0+ phone:
 
 1. Turn on your phone's **Wi-Fi Hotspot** (no mobile data needed) and connect your laptop to it.
 2. Open **BeamDrop** on your phone — it starts a fast local hotspot server automatically (`ON` badge).
