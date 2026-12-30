@@ -1,0 +1,14 @@
+{
+  "name": "beamdrop",
+  "version": "1.0.0",
+  "description": "Offline unlimited high-speed phone-to-laptop file and video sharing over Wi-Fi hotspot",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/server.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

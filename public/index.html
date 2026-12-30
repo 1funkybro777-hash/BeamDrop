@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="BeamDrop — Offline unlimited high-speed phone-to-laptop file and video sharing over Wi-Fi hotspot.">
+  <meta name="theme-color" content="#0f62fe">
+  <title>BeamDrop — Offline Hotspot Share</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <!-- Top Navigation Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 16V4m0 0-5 5m5-5 5 5"/>
+            <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <span class="brand-name">BeamDrop</span>
+          <span class="brand-sub" id="connection-status" role="status" aria-live="polite">Connecting…</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="address-chip" id="header-address-btn" aria-label="Show hotspot URL and QR code">
+          <span class="status-dot" id="conn-dot" aria-hidden="true"></span>
+          <code id="header-url-text">Detecting IP…</code>
+        </button>
+
+        <button type="button" class="btn btn-secondary btn-sm hide-mobile" id="open-qr-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+            <path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"/>
+          </svg>
+          <span>Connect Phone</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="settings-btn" aria-label="Open settings and PIN lock">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <main id="main-content" class="primary-col" tabindex="-1">
+      <!-- Drop & Send Section -->
+      <section class="card dropzone" id="dropzone" aria-labelledby="send-heading">
+        <div class="dropzone-content">
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <div class="dropzone-text">
+            <h1 id="send-heading">Drop files or videos to beam instantly</h1>
+            <p class="dropzone-sub">Direct Wi-Fi hotspot transfer · No internet · Unlimited size · Original quality</p>
+          </div>
+        </div>
+
+        <div class="send-actions">
+          <button type="button" class="btn btn-primary" id="pick-files-btn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/>
+            </svg>
+            <span>Send Files</span>
+          </button>
+
+          <button type="button" class="btn btn-secondary" id="pick-media-btn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/>
+            </svg>
+            <span>Videos &amp; Photos</span>
+          </button>
+
+          <button type="button" class="btn btn-secondary" id="pick-folder-btn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span>Send Folder</span>
+          </button>
+        </div>
+
+        <input type="file" id="input-files" multiple hidden>
+        <input type="file" id="input-media" accept="video/*,image/*,audio/*" multiple hidden>
+        <input type="file" id="input-folder" webkitdirectory directory multiple hidden>
+      </section>
+
+      <!-- Active & Incoming Transfers -->
+      <section class="card transfers-panel" id="transfers-section" aria-labelledby="transfers-heading" hidden>
+        <div class="section-head">
+          <h2 id="transfers-heading">Active Transfers</h2>
+          <div class="section-head-meta">
+            <span class="speed-badge" id="aggregate-speed">0 MB/s</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="clear-finished-btn">Clear finished</button>
+          </div>
+        </div>
+        <ul class="transfer-list" id="transfer-list"></ul>
+      </section>
+
+      <!-- Shared Files Library -->
+      <section class="card library-panel" id="library-section" aria-labelledby="library-heading">
+        <div class="section-head library-head">
+          <div class="library-title-wrap">
+            <h2 id="library-heading">Shared Files</h2>
+            <span class="count-text" id="library-summary">0 files</span>
+          </div>
+          <div class="library-top-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="open-folder-btn" hidden>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+              </svg>
+              <span>Open folder</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="download-all-btn" hidden>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Download all ZIP</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Filter Toolbar -->
+        <div class="library-controls">
+          <div class="filter-tabs" role="tablist" aria-label="Filter shared files">
+            <button type="button" role="tab" class="filter-tab active" data-filter="all" aria-selected="true">All</button>
+            <button type="button" role="tab" class="filter-tab" data-filter="video" aria-selected="false">Videos</button>
+            <button type="button" role="tab" class="filter-tab" data-filter="image" aria-selected="false">Photos</button>
+            <button type="button" role="tab" class="filter-tab" data-filter="audio" aria-selected="false">Audio</button>
+            <button type="button" role="tab" class="filter-tab" data-filter="document" aria-selected="false">Docs</button>
+            <button type="button" role="tab" class="filter-tab" data-filter="other" aria-selected="false">Other</button>
+          </div>
+
+          <div class="search-view-row">
+            <search class="search-box">
+              <label for="search-files" class="visually-hidden">Search shared files</label>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="search" id="search-files" placeholder="Search files…">
+            </search>
+            <div class="view-toggle" role="group" aria-label="Layout view">
+              <button type="button" class="icon-btn-sm active" id="view-list-btn" aria-label="List view" aria-pressed="true">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+                  <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+                </svg>
+              </button>
+              <button type="button" class="icon-btn-sm" id="view-grid-btn" aria-label="Grid view" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bulk Selection Bar -->
+        <div class="bulk-bar" id="bulk-bar" hidden>
+          <span id="bulk-count">0 selected</span>
+          <div class="bulk-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="bulk-zip-btn">Download ZIP</button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" id="bulk-delete-btn">Delete</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="bulk-clear-btn">Clear</button>
+          </div>
+        </div>
+
+        <ul class="file-list" id="file-list"></ul>
+
+        <div class="empty-state" id="empty-files">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/>
+          </svg>
+          <h3>No files shared yet</h3>
+          <p>Drop a movie, photo album, APK, or folder above — or scan the QR code from your phone to send straight to this laptop.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right Companion Sidebar -->
+    <aside class="side-col" aria-label="Hotspot connection, devices, and notes">
+      <!-- Connect Phone QR Card -->
+      <section class="card qr-card" aria-labelledby="connect-heading">
+        <div class="section-head">
+          <h2 id="connect-heading">Connect Phone</h2>
+          <span class="mini-label" id="hotspot-type-label">Wi-Fi LAN</span>
+        </div>
+
+        <div class="qr-frame" id="sidebar-qr"></div>
+
+        <div class="url-row">
+          <code class="url-value" id="sidebar-url">http://localhost:8080</code>
+          <button type="button" class="btn btn-secondary btn-sm" id="copy-url-btn">Copy</button>
+        </div>
+
+        <div class="iface-picker" id="iface-picker" hidden>
+          <label for="iface-select" class="field-label">Network interface</label>
+          <select id="iface-select" class="select-input"></select>
+        </div>
+
+        <details class="hotspot-guide">
+          <summary>How to share offline via hotspot</summary>
+          <ol>
+            <li>Turn on your phone's <strong>Wi-Fi Hotspot</strong> (mobile data can be off).</li>
+            <li>Connect your laptop to the phone's Wi-Fi hotspot.</li>
+            <li>Scan the QR code above with your phone camera — no app install needed.</li>
+          </ol>
+        </details>
+      </section>
+
+      <!-- Connected Devices -->
+      <section class="card devices-card" aria-labelledby="devices-heading">
+        <div class="section-head">
+          <h2 id="devices-heading">Devices</h2>
+          <span class="count-text" id="devices-count">1 online</span>
+        </div>
+        <ul class="device-list" id="device-list"></ul>
+        <form class="inline-form" id="device-name-form">
+          <label for="device-name-input" class="visually-hidden">Your device name</label>
+          <input type="text" id="device-name-input" class="text-input" maxlength="32" placeholder="Name this device">
+          <button type="submit" class="btn btn-secondary btn-sm">Save</button>
+        </form>
+      </section>
+
+      <!-- Quick Text & Links (Instant Clipboard) -->
+      <section class="card notes-card" aria-labelledby="notes-heading">
+        <div class="section-head">
+          <h2 id="notes-heading">Quick Notes &amp; Links</h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="clear-notes-btn" hidden>Clear</button>
+        </div>
+        <form class="note-form" id="note-form">
+          <label for="note-input" class="visually-hidden">Send text, link, or note to other devices</label>
+          <textarea id="note-input" rows="2" class="text-input" placeholder="Paste a link, password, or note to beam…"></textarea>
+          <div class="note-form-footer">
+            <span class="hint-text">Instant sync to all devices</span>
+            <button type="submit" class="btn btn-primary btn-sm">Send</button>
+          </div>
+        </form>
+        <ul class="note-list" id="note-list"></ul>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Full-Window Drag Overlay -->
+  <div class="drop-overlay" id="drop-overlay" aria-hidden="true">
+    <div class="drop-overlay-box">
+      <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="17 8 12 3 7 8"/>
+        <line x1="12" y1="3" x2="12" y2="15"/>
+      </svg>
+      <p>Release to beam files or folders</p>
+      <span>Streams straight to disk · Unlimited size</span>
+    </div>
+  </div>
+
+  <!-- Preview / Video Streaming Modal Dialog -->
+  <dialog id="preview-dialog" class="modal modal-preview" closedby="any" aria-labelledby="preview-title">
+    <div class="modal-head">
+      <div class="modal-title-wrap">
+        <h2 id="preview-title">Preview</h2>
+        <span class="modal-subtitle" id="preview-meta"></span>
+      </div>
+      <div class="modal-head-actions">
+        <a id="preview-download-link" class="btn btn-primary btn-sm" href="#" download>Download</a>
+        <button type="button" class="icon-btn" data-close-dialog="preview-dialog" aria-label="Close preview">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="modal-body preview-body" id="preview-body"></div>
+  </dialog>
+
+  <!-- QR Connect Modal (Mobile & Quick Access) -->
+  <dialog id="qr-dialog" class="modal modal-sm" closedby="any" aria-labelledby="qr-modal-title">
+    <div class="modal-head">
+      <h2 id="qr-modal-title">Scan from Phone</h2>
+      <button type="button" class="icon-btn" data-close-dialog="qr-dialog" aria-label="Close QR dialog">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body qr-modal-body">
+      <div class="qr-frame qr-frame-lg" id="modal-qr"></div>
+      <code class="url-value url-value-lg" id="modal-url">http://localhost:8080</code>
+      <button type="button" class="btn btn-primary" id="modal-copy-url-btn">Copy Hotspot URL</button>
+      <p class="hint-text center">Both devices must be on the same Wi-Fi hotspot or router. Zero mobile data is used.</p>
+    </div>
+  </dialog>
+
+  <!-- Settings & Security Modal -->
+  <dialog id="settings-dialog" class="modal modal-sm" closedby="any" aria-labelledby="settings-title">
+    <div class="modal-head">
+      <h2 id="settings-title">Settings</h2>
+      <button type="button" class="icon-btn" data-close-dialog="settings-dialog" aria-label="Close settings">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body settings-body">
+      <div class="setting-block">
+        <label class="field-label" for="save-dir-display">Save folder on laptop</label>
+        <code class="path-box" id="save-dir-display">—</code>
+        <button type="button" class="btn btn-secondary btn-sm" id="settings-open-folder-btn" hidden>Open in File Manager</button>
+      </div>
+
+      <div class="setting-block">
+        <label class="field-label" for="chunk-size-select">Transfer chunk size</label>
+        <select id="chunk-size-select" class="select-input">
+          <option value="4194304">4 MB (Best for unstable Wi-Fi)</option>
+          <option value="8388608" selected>8 MB (Balanced high speed)</option>
+          <option value="16777216">16 MB (Fast 5 GHz hotspot)</option>
+          <option value="33554432">32 MB (Maximum LAN throughput)</option>
+        </select>
+        <span class="hint-text">Larger chunks maximize speed on strong 5 GHz Wi-Fi hotspots.</span>
+      </div>
+
+      <form class="setting-block" id="pin-settings-form">
+        <label class="field-label" for="pin-set-input">Optional hotspot PIN lock</label>
+        <p class="hint-text">Leave blank for instant open hotspot sharing, or set 4–12 characters to require a PIN on new devices.</p>
+        <div class="inline-form">
+          <input type="password" id="pin-set-input" class="text-input" autocomplete="new-password" placeholder="e.g. 4829 (blank disables)" maxlength="12">
+          <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+        </div>
+        <span class="hint-text" id="pin-status-text"></span>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- PIN Unlock Modal (Shown when host enables PIN) -->
+  <dialog id="pin-dialog" class="modal modal-sm" aria-labelledby="pin-title">
+    <div class="modal-head">
+      <h2 id="pin-title">Enter Hotspot PIN</h2>
+    </div>
+    <form class="modal-body pin-form" id="pin-unlock-form">
+      <p class="hint-text">This BeamDrop session is protected with a PIN. Enter it to send and download files.</p>
+      <label for="pin-unlock-input" class="field-label">PIN code</label>
+      <input type="password" id="pin-unlock-input" class="text-input" autocomplete="current-password" required autofocus>
+      <p class="error-text" id="pin-error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary">Unlock</button>
+    </form>
+  </dialog>
+
+  <!-- Toast Container -->
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/qr.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>

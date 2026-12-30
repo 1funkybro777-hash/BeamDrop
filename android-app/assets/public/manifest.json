@@ -1,0 +1,17 @@
+{
+  "name": "BeamDrop — Offline Hotspot Share",
+  "short_name": "BeamDrop",
+  "description": "Unlimited high-speed offline file and video sharing over Wi-Fi hotspot.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f6f8",
+  "theme_color": "#0f62fe",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
